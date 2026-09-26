@@ -2489,8 +2489,11 @@ namespace LaunchManager
                 Spring = true, // si espande e occupa lo spazio centrale
                 TextAlign = ContentAlignment.MiddleCenter
             };
-            // Label autore finale
-            lblCrtr = new ToolStripLabel("Launch Manager 2024 © by DMP79")
+            // Label autore finale - Recupera la versione dinamica dell'assembly (es. 1.0.0.0 o 1.0.0)
+            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            string versionStr = version != null ? $"v{version.Major}.{version.Minor}.{version.Build}" : "v1.0.0";
+
+            lblCrtr = new ToolStripLabel($"Launch Manager 2024 {versionStr} © by DMP79")
             {
                 Alignment = ToolStripItemAlignment.Right
             };
