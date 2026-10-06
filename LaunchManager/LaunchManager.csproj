@@ -141,6 +141,7 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Resources\CloneProfile.png" />
     <EmbeddedResource Include="Resources\LM.png" />
     <EmbeddedResource Include="Resources\LM.ico" />
     <EmbeddedResource Include="Resources\SyncProfileFolder.png" />

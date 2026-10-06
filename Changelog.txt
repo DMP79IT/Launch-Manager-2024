@@ -3,6 +3,16 @@
 						########################################################
 
 
+#### V. 1.7.0 ####
+
+🔹New: Added a "Clone Profile" button to the toolbar to easily duplicate existing profiles (based on user feedback).
+
+
+#### V. 1.6.4 ####
+
+🔹Fix: Minor UI adjustments.
+
+
 #### V. 1.6.3 ####
 
 🔹Fix: Manual app launches now start immediately and no longer apply the startup delay configured in the “Edit app” window.

@@ -42,6 +42,7 @@ namespace LaunchManager
         private int rowIndexFromMouseDown;
         private int rowIndexOfItemUnderMouseToDrop;
         private Rectangle dragBoxFromMouseDown;
+        private bool suppressProfileChange = false;
 
 
 
@@ -748,6 +749,79 @@ namespace LaunchManager
                 catch (Exception ex)
                 {
                     CustomDialogs.ShowError($"Error while renaming profile:\n{ex.Message}", "Launch Manager 2024");
+                }
+            };
+
+
+            // === CLONA PROFILO ===
+
+            var btnCloneProfile = new ToolStripButton
+            {
+                Image = LoadIcon("CloneProfile.png"), // Assicurati di avere l'icona o usa un'icona di copia
+                DisplayStyle = ToolStripItemDisplayStyle.Image,
+                ToolTipText = "Clone selected profile"
+            };
+            toolbar.Items.Add(btnCloneProfile);
+
+            btnCloneProfile.Click += (s, e) =>
+            {
+                try
+                {
+                    if (cmbProfiles.SelectedItem == null)
+                    {
+                        CustomDialogs.ShowError("First select a profile to clone.", "Launch Manager 2024");
+                        return;
+                    }
+
+                    string oldName = cmbProfiles.SelectedItem.ToString();
+                    string sim = Paths.CurrentSim;
+                    string profilesDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Launch Manager 2024", sim, "Profiles");
+                    string oldPath = Path.Combine(profilesDir, $"{oldName}.xml");
+
+                    if (!File.Exists(oldPath))
+                    {
+                        CustomDialogs.ShowError("The source profile file no longer exists.", "Launch Manager 2024");
+                        return;
+                    }
+
+                    // Salva eventuali modifiche attuali prima di clonare
+                    AutoSaveCurrentProfile();
+
+                    // Chiede il nuovo nome proponendo "Nome - Copy"
+                    string suggestedName = $"{oldName} - Copy";
+                    string newName = CustomDialogs.RenameProfileDialog(suggestedName);
+
+                    if (string.IsNullOrWhiteSpace(newName) || newName == oldName)
+                        return; // Annullato dall'utente
+
+                    string newPath = Path.Combine(profilesDir, $"{newName}.xml");
+
+                    if (File.Exists(newPath))
+                    {
+                        CustomDialogs.ShowError("There is already a profile with this name.", "Launch Manager 2024");
+                        return;
+                    }
+
+                    // Duplica fisicamente il file XML
+                    File.Copy(oldPath, newPath, true);
+
+                    // Aggiorna la ComboBox e seleziona il profilo clonato
+                    suppressProfileChange = true;
+                    LoadProfiles();
+                    if (cmbProfiles.Items.Contains(newName))
+                    {
+                        cmbProfiles.SelectedItem = newName;
+                    }
+                    suppressProfileChange = false;
+
+                    // Carica i dati del profilo clonato nella griglia
+                    LoadData();
+
+                    CustomDialogs.ShowInfo($"Profile successfully cloned as '{newName}'.", "Launch Manager 2024");
+                }
+                catch (Exception ex)
+                {
+                    CustomDialogs.ShowError($"Error while cloning profile: {ex.Message}", "Launch Manager 2024");
                 }
             };
 
