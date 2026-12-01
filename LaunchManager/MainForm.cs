@@ -132,6 +132,7 @@ namespace LaunchManager
                             {
                                 Name = app.Name,
                                 Path = app.Path,
+                                Arguments = app.CommandLine,
                                 Mode = "MSFS",
                                 Active = true
                             };
@@ -541,8 +542,8 @@ namespace LaunchManager
                     }
                 }
                 // Imposta dimensione minima/iniziale della finestra
-                this.MinimumSize = new Size(1150, 650);   // adatta questi valori a ciò che serve
-                this.Size = new Size(1150, 650);         // dimensione iniziale suggerita
+                this.MinimumSize = new Size(1200, 650);   // adatta questi valori a ciò che serve
+                this.Size = new Size(1200, 650);         // dimensione iniziale suggerita
                 this.StartPosition = FormStartPosition.CenterScreen;
             }
             catch
@@ -591,7 +592,7 @@ namespace LaunchManager
             {
                 // In caso di errore di lettura, finestra centrata
                 StartPosition = FormStartPosition.CenterScreen;
-                Width = 1100;
+                Width = 1200;
                 Height = 700;
             }
 

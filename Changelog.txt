@@ -3,6 +3,11 @@
 						########################################################
 
 
+#### V. 1.7.1 ####
+
+🔹Fix: Preserved existing CommandLine entries when importing applications from exe.xml into a profile. Fixed an issue where command-line parameters could be removed when applying a profile.
+
+
 #### V. 1.7.0 ####
 
 🔹New: Added a "Clone Profile" button to the toolbar to easily duplicate existing profiles (based on user feedback).
